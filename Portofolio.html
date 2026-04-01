@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Husnul Khawatimi | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #f8f5f0;
+            --bg-card: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-muted: #666;
+            --accent: #2d6a4f;
+            --accent-light: #e8f5ee;
+            --accent-mid: #52b788;
+            --border: #e8e2d9;
+            --nav-bg: rgba(248,245,240,0.92);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 48px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand {
+            font-family: 'DM Serif Display', serif;
+            font-size: 20px;
+            color: var(--accent);
+            letter-spacing: 0.01em;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* HERO */
+        header {
+            height: calc(100vh - 64px);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 60px;
+            gap: 60px;
+        }
+
+        .hero-text { display: flex; flex-direction: column; gap: 22px; }
+
+        .hero-eyebrow {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-mid);
+        }
+
+        .hero-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 68px;
+            line-height: 1.05;
+            color: var(--text-primary);
+        }
+
+        .hero-role {
+            font-size: 19px;
+            color: var(--text-muted);
+            font-weight: 400;
+            max-width: 460px;
+            line-height: 1.6;
+        }
+
+        .hero-bio {
+            font-size: 15px;
+            color: var(--text-muted);
+            max-width: 460px;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+            padding: 14px 32px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            width: fit-content;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .hero-cta:hover { background: #245a42; transform: translateY(-1px); }
+
+        .hero-image-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .hero-image-wrap img {
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            border-radius: 16px;
+            object-fit: contain;
+            display: block;
+            border: 1px solid var(--border);
+        }
+
+        /* SECTION */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 96px 60px;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-mid);
+            margin-bottom: 10px;
+        }
+
+        .section-heading {
+            font-family: 'DM Serif Display', serif;
+            font-size: 38px;
+            color: var(--text-primary);
+            margin-bottom: 40px;
+            line-height: 1.15;
+        }
+
+        hr.divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px 36px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .card-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--accent-light);
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 4px;
+            margin-bottom: 14px;
+            letter-spacing: 0.04em;
+        }
+
+        /* STRENGTHS GRID */
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .strength-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px 28px 24px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .strength-card:hover {
+            border-color: var(--accent-mid);
+            transform: translateY(-3px);
+        }
+
+        .strength-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .strength-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--accent);
+        }
+
+        .strength-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .strength-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ABOUT SPLIT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            color: #444;
+            line-height: 1.85;
+            margin-bottom: 16px;
+        }
+
+        .about-details {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .detail-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 22px;
+        }
+
+        .detail-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-mid);
+            margin-bottom: 4px;
+        }
+
+        .detail-value {
+            font-size: 15px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* CONTACT */
+        .contact-wrap {
+            background: var(--accent);
+            border-radius: 16px;
+            padding: 56px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+        }
+
+        .contact-text h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 32px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .contact-text p {
+            font-size: 15px;
+            color: rgba(255,255,255,0.75);
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: #fff;
+            color: var(--accent);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .contact-btn:hover { background: #f0f7f4; transform: translateY(-1px); }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 32px 20px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 900px) {
+            header { grid-template-columns: 1fr; text-align: center; padding: 60px 24px; }
+            .hero-role, .hero-bio { max-width: 100%; }
+            .hero-cta { align-self: center; }
+            .hero-image-wrap img { width: 100%; max-width: 500px; }
+            .strengths-grid { grid-template-columns: 1fr 1fr; }
+            .about-grid { grid-template-columns: 1fr; }
+            .contact-wrap { flex-direction: column; text-align: center; padding: 40px 32px; }
+            nav { padding: 0 24px; }
+            section { padding: 64px 24px; }
+        }
+
+        @media (max-width: 600px) {
+            .hero-name { font-size: 38px; }
+            .section-heading { font-size: 30px; }
+            .nav-links { gap: 20px; }
+            .strengths-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <a href="#" class="nav-brand">Portofolio Husnul Khawatimi</a>
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#strengths">Strengths</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header>
+    <div class="hero-text">
+        <span class="hero-eyebrow">Informatics Engineering · YARSI University</span>
+        <h1 class="hero-name">Husnul<br>Khawatimi</h1>
+        <p class="hero-role">Aspiring Back-End Engineer passionate about building structured, scalable systems.</p>
+        <p class="hero-bio">Driven by curiosity, discipline, and a commitment to continuous growth through meaningful technical and organizational experiences.</p>
+        <a href="#contact" class="hero-cta">
+            Get in touch
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+    </div>
+    <div class="hero-image-wrap">
+        <img src="timi.jpeg" alt="Husnul Khawatimi">
+    </div>
+</header>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+    <p class="section-label">Background</p>
+    <h2 class="section-heading">About Me</h2>
+    <div class="about-grid">
+        <div class="about-text">
+            <p>I am a 4th semester Informatics Engineering student at YARSI University who actively balances academic excellence with organizational and social involvement. My journey is driven by curiosity, discipline, and a strong commitment to continuous self-improvement.</p>
+            <p>I focus on back-end development and system design, with hands-on experience in building applications using Object-Oriented Programming and web frameworks. Beyond technical skills, I value collaboration, leadership, and meaningful contribution to the community.</p>
+        </div>
+        <div class="about-details">
+            <div class="detail-item">
+                <div class="detail-label">University</div>
+                <div class="detail-value">YARSI University</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Program</div>
+                <div class="detail-value">Informatics Engineering</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Focus Area</div>
+                <div class="detail-value">Back-End Development</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Status</div>
+                <div class="detail-value">4th Semester · Active</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+    <p class="section-label">Work</p>
+    <h2 class="section-heading">Selected Projects</h2>
+
+    <div class="card">
+        <span class="card-tag">Laravel · MySQL</span>
+        <h3>Web-Based Supermarket System</h3>
+        <p>Designed and developed a web-based supermarket management system using Laravel and MySQL. Implemented CRUD operations, product management, and user interaction features while maintaining a clean and structured codebase focused on maintainability.</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">Java · OOP</span>
+        <h3>Java OOP Desktop Application</h3>
+        <p>Built a desktop-based application using Java with Object-Oriented Programming principles. Focused on authentication systems, role-based access, and modular architecture to ensure scalability and long-term maintainability.</p>
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- STRENGTHS -->
+<section id="strengths">
+    <p class="section-label">Capabilities</p>
+    <h2 class="section-heading">Core Strengths</h2>
+
+    <div class="strengths-grid">
+
+        <div class="strength-card">
+            <div class="strength-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Back-End Development</h3>
+            <p>Strong foundation in OOP, database design, and backend logic with a focus on clean, maintainable systems.</p>
+        </div>
+
+        <div class="strength-card">
+            <div class="strength-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Collaboration & Leadership</h3>
+            <p>Experienced in working within teams, organizing events, and contributing actively in organizational environments.</p>
+        </div>
+
+        <div class="strength-card">
+            <div class="strength-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Public Speaking</h3>
+            <p>Delivered educational sessions on digital awareness including hoaxes, phishing, and online security.</p>
+        </div>
+
+        <div class="strength-card">
+            <div class="strength-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Discipline & Consistency</h3>
+            <p>Maintains a healthy balance between academic, organizational, and personal development activities.</p>
+        </div>
+
+        <div class="strength-card">
+            <div class="strength-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3>Creative Thinking</h3>
+            <p>Explores creativity through hobbies like baking and continuous learning through reading.</p>
+        </div>
+
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+    <p class="section-label">Journey</p>
+    <h2 class="section-heading">Experience & Involvement</h2>
+    <div class="card">
+        <p>Actively involved in both internal and external organizations, participating in various social initiatives and collaborative programs. Developed strong communication, coordination, and problem-solving skills through real-world experiences across academic and community settings.</p>
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="contact-wrap">
+        <div class="contact-text">
+            <h3>Let's work together.</h3>
+            <p>Open to opportunities, collaborations, and new connections.</p>
+        </div>
+        <a href="https://linkedin.com/in/husnul-khawatimi-b78292273" target="_blank" class="contact-btn">
+            View LinkedIn Profile →
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Husnul Khawatimi — Informatics Engineering Student</p>
+</footer>
+
+</body>
+</html>
